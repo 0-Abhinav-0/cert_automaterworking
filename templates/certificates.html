@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Certificates - Certificate Manager{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Simple Header -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1 class="fw-bold">Certificates</h1>
+            <p class="text-muted">View and download all generated certificates</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <a href="{{ url_for('events') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Back to Events
+            </a>
+        </div>
+    </div>
+
+    <!-- Certificates Table -->
+    {% if certificates %}
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Event</th>
+                            <th>Email</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for certificate in certificates %}
+                        <tr>
+                            <td>{{ certificate.participant_name }}</td>
+                            <td>{{ certificate.event_name }}</td>
+                            <td>{{ certificate.participant_email or 'No email' }}</td>
+                            <td>{{ certificate.generated_at.split(' ')[0] if certificate.generated_at else 'N/A' }}</td>
+                            <td>
+                                <a href="{{ url_for('download_certificate', certificate_id=certificate.id) }}" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-download me-1"></i>Download
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-5">
+        <h3 class="text-muted">No Certificates Found</h3>
+        <p class="text-muted mb-4">
+            Certificates will appear here once they are generated for events.
+        </p>
+        <a href="{{ url_for('events') }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-calendar-event me-2"></i>View Events
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

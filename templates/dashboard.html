@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Certificate Manager{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Welcome Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="fw-bold mb-2">Welcome back, {{ current_user.username }}!</h2>
+                            <p class="mb-0">Manage your clubs, events, and certificates from your personalized dashboard.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <i class="bi bi-speedometer2" style="font-size: 4rem; opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                    <h3 class="mt-3 fw-bold">{{ clubs|length }}</h3>
+                    <p class="text-muted mb-0">Total Clubs</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="bi bi-calendar-event text-primary" style="font-size: 2.5rem;"></i>
+                    <h3 class="mt-3 fw-bold">{{ events|length }}</h3>
+                    <p class="text-muted mb-0">Total Events</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="bi bi-award text-primary" style="font-size: 2.5rem;"></i>
+                    <h3 class="mt-3 fw-bold">0</h3>
+                    <p class="text-muted mb-0">Certificates Generated</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Clubs -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-building me-2"></i>Recent Clubs
+                    </h5>
+                    {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('new_club') }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus me-1"></i>Add Club
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if clubs %}
+                    <div class="row">
+                        {% for club in clubs[:6] %}
+                        <div class="col-md-6 col-lg-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ club.name }}</h6>
+                                    <p class="card-text text-muted small">
+                                        {{ club.description[:100] }}{% if club.description|length > 100 %}...{% endif %}
+                                    </p>
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i>
+                                        {{ club.created_at.split(' ')[0] if club.created_at else 'N/A' }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-building text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3">No clubs found. {% if current_user.role == 'admin' %}Create your first club to get started!{% endif %}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Events -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar-event me-2"></i>Recent Events
+                    </h5>
+                    {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('new_event') }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus me-1"></i>Add Event
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if events %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Event Name</th>
+                                    <th>Club</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for event in events[:5] %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ event.name }}</strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ event.club_name }}</span>
+                                    </td>
+                                    <td>{{ event.date }}</td>
+                                    <td>
+                                        {% if event.template_path and event.csv_path %}
+                                        <span class="badge bg-success">Ready</span>
+                                        {% else %}
+                                        <span class="badge bg-warning">Setup Required</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary" title="View Details">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            {% if current_user.role == 'admin' %}
+                                            <button class="btn btn-outline-secondary" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-calendar-event text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3">No events found. {% if current_user.role == 'admin' %}Create your first event to get started!{% endif %}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

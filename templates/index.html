@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Certificate Manager{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Streamline Your Certificate Generation
+                </h1>
+                <p class="lead mb-4">
+                    From user registration to automated certificate creation, our comprehensive system handles the entire workflow with elegance and efficiency.
+                </p>
+                <div class="d-flex gap-3">
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-speedometer2 me-2"></i>Go to Dashboard
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="bi bi-award-fill" style="font-size: 15rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-6 fw-bold mb-3">Why Choose Certificate Manager?</h2>
+                <p class="lead text-muted">
+                    Our platform provides everything you need to manage certificates for clubs and events efficiently.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-shield-check text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Secure Authentication</h5>
+                        <p class="card-text">
+                            Role-based access control with secure password hashing and session management for complete security.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-building text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Club & Event Management</h5>
+                        <p class="card-text">
+                            Organize your clubs and events with intuitive dashboards and detailed management interfaces.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-file-earmark-text text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Automated Generation</h5>
+                        <p class="card-text">
+                            Generate high-quality certificates automatically from templates and participant lists.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-upload text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">File Upload System</h5>
+                        <p class="card-text">
+                            Upload certificate templates and CSV participant lists with secure file handling.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-share text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Easy Distribution</h5>
+                        <p class="card-text">
+                            Distribute certificates through download links with search and filter capabilities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-phone text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Responsive Design</h5>
+                        <p class="card-text">
+                            Modern, responsive interface that works perfectly on all devices and screen sizes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-6 fw-bold mb-3">Built with Modern Technology</h2>
+                <p class="lead text-muted">
+                    Our platform leverages the latest technologies for optimal performance and security.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-2 col-4 text-center">
+                <div class="p-3">
+                    <i class="bi bi-filetype-py text-primary" style="font-size: 2.5rem;"></i>
+                    <p class="mt-2 fw-bold">Flask</p>
+                </div>
+            </div>
+            <div class="col-md-2 col-4 text-center">
+                <div class="p-3">
+                    <i class="bi bi-database text-primary" style="font-size: 2.5rem;"></i>
+                    <p class="mt-2 fw-bold">Supabase</p>
+                </div>
+            </div>
+            <div class="col-md-2 col-4 text-center">
+                <div class="p-3">
+                    <i class="bi bi-bootstrap text-primary" style="font-size: 2.5rem;"></i>
+                    <p class="mt-2 fw-bold">Bootstrap 5</p>
+                </div>
+            </div>
+            <div class="col-md-2 col-4 text-center">
+                <div class="p-3">
+                    <i class="bi bi-file-earmark-pdf text-primary" style="font-size: 2.5rem;"></i>
+                    <p class="mt-2 fw-bold">ReportLab</p>
+                </div>
+            </div>
+            <div class="col-md-2 col-4 text-center">
+                <div class="p-3">
+                    <i class="bi bi-shield-lock text-primary" style="font-size: 2.5rem;"></i>
+                    <p class="mt-2 fw-bold">Werkzeug</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

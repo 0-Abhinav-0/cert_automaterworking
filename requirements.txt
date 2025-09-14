@@ -1,0 +1,8 @@
+Flask==2.3.3
+Flask-Login==0.6.3
+Werkzeug==2.3.7
+ReportLab==4.0.4
+Pillow==10.0.1
+python-dotenv==1.0.0
+supabase==2.0.2
+gunicorn==21.2.0
